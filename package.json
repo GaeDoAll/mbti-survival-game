@@ -1,0 +1,17 @@
+{
+  "name": "mbti-survival-game",
+  "version": "1.0.0",
+  "description": "과몰입 성향 생존기 - MBTI 기반 인터랙티브 텍스트 생존 어드벤처 게임",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo Static site - no build step required"
+  },
+  "keywords": [
+    "mbti",
+    "text-adventure",
+    "survival-game",
+    "vercel-analytics"
+  ],
+  "license": "MIT"
+}

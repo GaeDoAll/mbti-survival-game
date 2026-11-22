@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>과몰입 성향 생존기 | MBTI 텍스트 생존 게임</title>
+  <meta name="description" content="내 MBTI 본능대로 행동할 것인가, 생존을 위해 사회화 가면을 쓸 것인가? MZ세대를 위한 초현실주의 MBTI 텍스트 생존 어드벤처!" />
+  <meta property="og:title" content="과몰입 성향 생존기 - MBTI 텍스트 생존 게임" />
+  <meta property="og:description" content="멘탈 게이지 100으로 시작하는 극한 딜레마 생존기! 7턴을 버티고 MZ식 최종 칭호를 획득하세요." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-shell">
+    <!-- 상단 네비게이션 -->
+    <header class="topbar">
+      <div class="brand" id="btnHome" role="button" tabindex="0" title="처음으로">
+        <span class="brand-badge">MBTI SURVIVAL</span>
+        <span class="brand-title">과몰입 성향 생존기</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost btn-sm" id="btnAiConfig" type="button" title="AI GM 모드 설정">
+          🤖 AI GM <span id="aiModeBadge" class="dot-off">OFF</span>
+        </button>
+        <button class="btn-ghost btn-sm" id="btnAnalytics" type="button" title="Vercel Analytics 이벤트 로그 보기">
+          📊 Analytics <span id="analyticsCountBadge" class="count-pill">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. 시작 / 캐릭터 생성 화면 -->
+    <main id="screenSetup" class="screen active">
+      <section class="hero-card glass">
+        <div class="hero-tag">🔥 MZ세대 과몰입 방지 위원회 공식 지정(?) 게임</div>
+        <h1>내 <span class="gradient-text">MBTI 본능</span>으로 살 것인가,<br />생존을 위해 <span class="gradient-text-pink">사회화 가면</span>을 쓸 것인가</h1>
+        <p class="hero-sub">
+          매 턴 쏟아지는 극한의 딜레마! 내 성향과 반대로 행동하면 <strong>멘탈(사회화) 게이지</strong>가 깎이고,<br class="hide-mobile" />
+          본능대로만 행동하면 <strong>현실 위기</strong>가 찾아옵니다. 7턴을 버텨 살아남으세요!
+        </p>
+
+        <!-- Step 1: MBTI 선택 방식 -->
+        <div class="setup-section">
+          <div class="section-header">
+            <h2>1️⃣ 나의 MBTI 세팅</h2>
+            <div class="tab-switch" role="tablist">
+              <button class="tab-btn active" id="tabDirectMbti" type="button">16유형 직접 선택</button>
+              <button class="tab-btn" id="tabQuizMbti" type="button">4문항 튜토리얼 테스트</button>
+            </div>
+          </div>
+
+          <!-- 직접 선택 그리드 -->
+          <div id="panelDirectMbti" class="mbti-grid"></div>
+
+          <!-- 4문항 튜토리얼 테스트 -->
+          <div id="panelQuizMbti" class="quiz-panel hidden">
+            <div id="quizContainer"></div>
+          </div>
+
+          <div id="selectedMbtiBanner" class="selected-banner hidden">
+            <span id="selectedMbtiEmoji" class="selected-emoji">🧠</span>
+            <div>
+              <div class="selected-label">선택된 본캐 MBTI</div>
+              <div class="selected-value"><strong id="selectedMbtiCode">ENTP</strong> · <span id="selectedMbtiTitle">뜨거운 논쟁가</span></div>
+              <div class="selected-meme" id="selectedMbtiMeme">일단 반박하고 보는 도파민 중독자</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: 시나리오 테마 선택 -->
+        <div class="setup-section">
+          <div class="section-header">
+            <h2>2️⃣ 생존 시나리오 테마 선택 <span class="sub-hint">(총 48개 시나리오 중 7턴 랜덤 전개)</span></h2>
+          </div>
+          <div id="themeGrid" class="theme-grid"></div>
+        </div>
+
+        <!-- 시작 버튼 -->
+        <div class="start-cta-wrap">
+          <button id="btnStartGame" class="btn-primary btn-lg" type="button" disabled>
+            MBTI와 테마를 선택해 주세요
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 2. 인게임 플레이 화면 -->
+    <main id="screenGame" class="screen">
+      <!-- 상단 HUD -->
+      <section class="hud-card glass">
+        <div class="hud-top">
+          <div class="hud-identity">
+            <span class="hud-turn" id="hudTurn">TURN 1 / 7</span>
+            <span class="hud-mbti" id="hudMbti">ENTP</span>
+            <span class="hud-theme" id="hudTheme">💼 직장 생존기</span>
+          </div>
+          <div class="hud-mask-stat" id="hudMaskRatio">🎭 가면 착용률 0%</div>
+        </div>
+
+        <div class="gauges-grid">
+          <div class="gauge-box">
+            <div class="gauge-label-row">
+              <span>🧠 멘탈(사회화) 게이지</span>
+              <strong id="mentalValueText">100 / 100</strong>
+            </div>
+            <div class="progress-track">
+              <div id="mentalBar" class="progress-fill mental-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="gauge-box">
+            <div class="gauge-label-row">
+              <span id="crisisLabelText">⚠️ 현실 위기 게이지</span>
+              <strong id="crisisValueText">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="crisisBar" class="progress-fill crisis-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4대 지표 미니 바 -->
+        <div class="axes-mini-grid" id="axesMiniGrid"></div>
+      </section>
+
+      <!-- 스토리 & 선택지 카드 -->
+      <section class="story-card glass" id="storyCard">
+        <div class="gm-badge" id="gmSourceBadge">🎙️ GM의 상황 브리핑</div>
+        <h2 class="scenario-title" id="scenarioTitle">상황 로딩 중...</h2>
+        <p class="scenario-text" id="scenarioText"></p>
+
+        <!-- 선택지 영역 -->
+        <div id="choicesList" class="choices-list"></div>
+
+        <!-- 선택 후 팩폭 피드백 영역 -->
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div class="feedback-header">
+            <span id="feedbackTag" class="feedback-tag">팩폭 해설</span>
+            <div id="feedbackDeltas" class="feedback-deltas"></div>
+          </div>
+          <p id="feedbackRoast" class="feedback-roast"></p>
+          <p id="feedbackSoulMsg" class="feedback-soul hidden"></p>
+          <button id="btnNextTurn" class="btn-primary btn-next" type="button">다음 턴으로 →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. 엔딩 & 결과 카드 화면 -->
+    <main id="screenResult" class="screen">
+      <section class="result-card glass" id="resultCard">
+        <div class="result-outcome-badge" id="resultOutcomeBadge">SURVIVAL CLEAR!</div>
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+        <div class="result-subtitle">당신의 MZ식 최종 칭호는...</div>
+        <h1 class="result-title" id="resultTitle">[완벽한 사회화 가면러]</h1>
+        <p class="result-desc" id="resultDesc"></p>
+
+        <div class="result-stats-grid">
+          <div class="stat-pill">
+            <span class="stat-pill-label">본캐 → 플레이 성향</span>
+            <strong id="resMbtiShift">ENTP → ENTP</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">최종 멘탈 HP</span>
+            <strong id="resMental">70 / 100</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">사회화 가면 착용률</span>
+            <strong id="resMaskRatio">43%</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">생존 턴</span>
+            <strong id="resTurns">7 / 7 턴</strong>
+          </div>
+        </div>
+
+        <div class="result-axes-box">
+          <h3>📊 4대 성향 변화 리포트</h3>
+          <div id="resultAxesBars" class="result-axes-bars"></div>
+        </div>
+
+        <div class="result-log-box">
+          <h3>📝 나의 생존 하이라이트</h3>
+          <ul id="resultLogList" class="result-log-list"></ul>
+        </div>
+
+        <div class="result-actions">
+          <button id="btnCopyResult" class="btn-primary" type="button">📋 결과 카드 복사하기 (SNS 공유)</button>
+          <button id="btnReplay" class="btn-ghost" type="button">🔄 다른 테마/MBTI로 다시하기</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AI GM 설정 모달 -->
+  <div id="modalAi" class="modal-backdrop hidden">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h3>🤖 실시간 AI 게임 마스터 (선택 사항)</h3>
+        <button class="modal-close" id="closeModalAi" type="button">✕</button>
+      </div>
+      <p class="modal-desc">
+        기본 모드는 <strong>내장 48종 시나리오</strong>로 API 키 없이 즉시 실행됩니다.<br />
+        Gemini API 키를 입력하면 AI가 매 턴 새로운 상황을 실시간 생성하는 <strong>AI GM 모드</strong>로 전환됩니다.
+      </p>
+      <label class="input-label" for="geminiApiKeyInput">Gemini API Key (브라우저 로컬에만 임시 보관)</label>
+      <input id="geminiApiKeyInput" class="text-input" type="password" placeholder="AIzaSy..." autocomplete="off" />
+      <div class="modal-actions">
+        <button id="btnDisableAi" class="btn-ghost" type="button">내장 시나리오 모드 사용</button>
+        <button id="btnSaveAi" class="btn-primary" type="button">AI GM 모드 활성화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vercel Analytics 이벤트 로그 모달 -->
+  <div id="modalAnalytics" class="modal-backdrop hidden">
+    <div class="modal-card glass modal-wide">
+      <div class="modal-header">
+        <h3>📊 Vercel Web Analytics 실시간 이벤트 로그</h3>
+        <button class="modal-close" id="closeModalAnalytics" type="button">✕</button>
+      </div>
+      <p class="modal-desc">
+        Vercel에 배포 시 <code>/_vercel/insights/script.js</code> 및 <code>window.va('event', ...)</code>를 통해 아래 커스텀 이벤트들이 자동 집계됩니다.
+      </p>
+      <div id="analyticsLogList" class="analytics-log-list">
+        <div class="empty-log">아직 기록된 이벤트가 없습니다. 게임을 시작해 보세요!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script defer src="scenarios.js"></script>
+  <script defer src="game.js"></script>
+</body>
+</html>
