@@ -31,6 +31,9 @@
         <span class="brand-title">과몰입 성향 생존기</span>
       </div>
       <div class="topbar-actions">
+        <a href="https://ksnackgames.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm" title="K-스낵게임즈 포털로 이동" onclick="window.va && window.va('event', { name: 'portal_header_click', data: { from: 'mbti-survival-game' } })">
+          🍿 포털
+        </a>
         <button class="btn-ghost btn-sm" id="btnAiConfig" type="button" title="AI GM 모드 설정">
           🤖 AI GM <span id="aiModeBadge" class="dot-off">OFF</span>
         </button>
@@ -198,6 +201,10 @@
           <button id="btnReplay" class="btn-ghost" type="button">🔄 다른 테마/MBTI로 다시하기</button>
         </div>
         <div class="portal-bridge">
+          <div class="portal-bridge-title">🍿 5분 순삭 웹게임 더 즐기기</div>
+          <a href="https://korea-life-sim.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cross-link" onclick="window.va && window.va('event', { name: 'cross_game_click', data: { from: 'mbti-survival-game', to: 'korea-life-sim' } })">
+            🏢 대한민국 인생 시뮬레이터 하러 가기 →
+          </a>
           <a href="https://ksnackgames.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-portal-link" onclick="window.va && window.va('event', { name: 'portal_bridge_click', data: { from: 'mbti-survival-game' } })">
             🍿 다른 5분 순삭 게임 하러 가기 (K-스낵게임즈) →
           </a>
