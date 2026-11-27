@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <base href="https://mbti.ksnackgames.com/" />
   <title>과몰입 성향 생존기 | MBTI 텍스트 생존 게임</title>
   <meta name="description" content="내 MBTI 본능대로 행동할 것인가, 생존을 위해 사회화 가면을 쓸 것인가? MZ세대를 위한 초현실주의 MBTI 텍스트 생존 어드벤처!" />
   <meta property="og:title" content="과몰입 성향 생존기 - MBTI 텍스트 생존 게임" />
@@ -11,13 +10,13 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://mbti.ksnackgames.com/styles.css" />
 
-  <!-- Vercel Web Analytics (same-origin) -->
+  <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    (function(){var s=document.createElement('script');s.defer=true;s.src=window.location.origin+'/_vercel/insights/script.js';document.head.appendChild(s);})();
   </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <div class="bg-orb orb-1"></div>
@@ -256,7 +255,7 @@
   <!-- 토스트 알림 -->
   <div id="toast" class="toast hidden"></div>
 
-  <script defer src="scenarios.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="https://mbti.ksnackgames.com/scenarios.js"></script>
+  <script defer src="https://mbti.ksnackgames.com/game.js"></script>
 </body>
 </html>
